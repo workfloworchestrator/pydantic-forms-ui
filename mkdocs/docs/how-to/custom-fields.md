@@ -1,3 +1,7 @@
+---
+render_macros: false
+---
+
 # Custom fields
 
 Recipes for adding your own field types. A custom field has two parts: a marker
@@ -48,6 +52,7 @@ The component gets the field as `pydanticFormField`. The extra keys are on
 `pydanticFormField.schema`:
 
 ```tsx
+{% raw %}
 import type { PydanticFormElementProps } from 'pydantic-forms';
 
 type NoticeSchema = { message: string; variant?: 'info' | 'warning' };
@@ -58,6 +63,7 @@ export const Notice = ({
     const { message, variant = 'info' } = pydanticFormField.schema;
     return <div className={`notice notice-${variant}`}>{message}</div>;
 };
+{% endraw %}
 ```
 
 ### 3. Register it with a matcher
@@ -66,6 +72,7 @@ Add a matcher with `componentMatcherExtender`. Put it before the default
 matchers, as the first matching entry is used:
 
 ```tsx
+{% raw %}
 import {
     PydanticForm,
     type PydanticComponentMatcher,
@@ -86,6 +93,7 @@ const componentMatcher = (
     formKey="signup"
     config={{ apiProvider, componentMatcherExtender: componentMatcher }}
 />;
+{% endraw %}
 ```
 
 `isControlledElement: false` is right for a field that shows something but
@@ -97,6 +105,7 @@ Set `isControlledElement: true`. The component then also receives `value`,
 `onChange`, `onBlur`, `name` and `disabled` from React Hook Form:
 
 ```tsx
+{% raw %}
 import type { PydanticFormControlledElementProps } from 'pydantic-forms';
 
 export const ColorField = ({
@@ -111,14 +120,17 @@ export const ColorField = ({
         onChange={(e) => onChange(e.target.value)}
     />
 );
+{% endraw %}
 ```
 
 ```tsx
+{% raw %}
 {
     id: 'color',
     ElementMatch: { Element: ColorField, isControlledElement: true },
     matcher: (field) => field.schema.format === 'color',
 }
+{% endraw %}
 ```
 
 On the backend, mark a `str` field with `json_schema_extra={"format": "color"}`.
@@ -129,9 +141,11 @@ A matcher can match on any property of the field. To render all long text with
 your own component, match the built-in type and format and put the matcher first:
 
 ```tsx
+{% raw %}
 matcher: (field) =>
     field.type === PydanticFormFieldType.STRING &&
     field.format === PydanticFormFieldFormat.LONG,
+{% endraw %}
 ```
 
 ## Add validation for a custom field
@@ -139,6 +153,7 @@ matcher: (field) =>
 Give the matcher a `validator` that returns a Zod schema for the field:
 
 ```tsx
+{% raw %}
 import { z } from 'zod';
 
 {
@@ -147,6 +162,7 @@ import { z } from 'zod';
     matcher: (field) => field.schema.format === 'color',
     validator: () => z.string().regex(/^#[0-9a-f]{6}$/i),
 }
+{% endraw %}
 ```
 
 ## Fill a grid cell

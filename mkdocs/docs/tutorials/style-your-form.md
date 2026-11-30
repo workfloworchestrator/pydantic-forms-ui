@@ -1,3 +1,7 @@
+---
+render_macros: false
+---
+
 # Styling your form
 
 In this tutorial you replace the plain HTML fields of `pydantic-forms` with
@@ -61,6 +65,7 @@ A field component receives the field as `pydanticFormField` and, for inputs, the
 `components/tailwind/TextField.tsx`:
 
 ```tsx
+{% raw %}
 import type { ChangeEvent } from 'react';
 
 import type { PydanticFormControlledElementProps } from 'pydantic-forms';
@@ -86,6 +91,7 @@ export const TextField = ({
         />
     );
 };
+{% endraw %}
 ```
 
 The label is not part of the field component. The package renders it around the
@@ -146,10 +152,12 @@ The `validator` keeps the validation of string fields, such as the minimum
 length. Pass the function to the form in `app/page.tsx`:
 
 ```tsx
+{% raw %}
 import { tailwindMatchers } from '../components/tailwind/matchers';
 
 // ...
 config={{ apiProvider, componentMatcherExtender: tailwindMatchers }}
+{% endraw %}
 ```
 
 Reload. The name and email fields are now Tailwind inputs. Fields that no
@@ -165,6 +173,7 @@ The label, description and error message of a field come from a row renderer.
 Create `components/tailwind/FormRow.tsx`:
 
 ```tsx
+{% raw %}
 import type { RowRenderComponent } from 'pydantic-forms';
 
 export const FormRow: RowRenderComponent = ({
@@ -198,6 +207,7 @@ export const FormRow: RowRenderComponent = ({
         </div>
     );
 };
+{% endraw %}
 ```
 
 Add `rowRenderer: FormRow` to `config` in `app/page.tsx`. The labels and errors
@@ -209,6 +219,7 @@ The footer has the buttons. It also tells you whether the form has a next page
 and a previous page. Create `components/tailwind/FormFooter.tsx`:
 
 ```tsx
+{% raw %}
 import type { PydanticFormFooterProps } from 'pydantic-forms';
 
 export const FormFooter = ({
@@ -243,11 +254,13 @@ export const FormFooter = ({
         </div>
     );
 };
+{% endraw %}
 ```
 
 Add both to `config` in `app/page.tsx`:
 
 ```tsx
+{% raw %}
 import { FormFooter } from '../components/tailwind/FormFooter';
 import { FormRow } from '../components/tailwind/FormRow';
 
@@ -258,6 +271,7 @@ config={{
     rowRenderer: FormRow,
     footerRenderer: FormFooter,
 }}
+{% endraw %}
 ```
 
 Reload and enter a name of one character. The error from the `min_length=2`

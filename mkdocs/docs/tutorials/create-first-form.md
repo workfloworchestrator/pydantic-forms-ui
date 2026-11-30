@@ -1,3 +1,7 @@
+---
+render_macros: false
+---
+
 # Creating your first form
 
 In this tutorial you build a small app from scratch: a FastAPI backend that
@@ -114,6 +118,7 @@ npm installs the dependencies of `pydantic-forms` for you.
 your backend and returns the result with its status. Replace `app/page.tsx`:
 
 ```tsx
+{% raw %}
 'use client';
 
 import { PydanticForm } from 'pydantic-forms';
@@ -154,6 +159,7 @@ export default function Home() {
         </main>
     );
 }
+{% endraw %}
 ```
 
 Start it:
